@@ -1,0 +1,103 @@
+id,kind,should_be,text
+U01,message,URGENT,Wife was driving when they ran into her. She's been throwing up since and keeps asking me what day it is.
+U02,message,URGENT,The ceiling in the bedroom came down on us last night and we've moved to my mother's place.
+U03,message,URGENT,There's a weird rotten egg odor in the basement ever since the tremor.
+U04,message,URGENT,"My husband had his hand caught when the garage door dropped, two fingers look really bad."
+U05,message,URGENT,The tree took the wires down and they're lying in the yard buzzing.
+U06,message,URGENT,I hit the steering wheel pretty hard and it hurts when I breathe in.
+U07,message,URGENT,We were rear ended at a stop sign. Got checked over at the clinic and they want me back for a scan.
+U08,message,URGENT,Water came through the light fitting and now the breaker keeps tripping and it crackles.
+U09,message,URGENT,"The twins were strapped in behind me when he sideswiped us, they seem ok."
+U10,message,URGENT,The wall by the chimney is leaning out further every day and people walk right under it.
+U11,message,URGENT,"My grandfather lives with us and he's 88, the furnace was under water and it's 20 degrees out."
+U12,message,URGENT,"Everyone is fine, although my passenger went to get her shoulder looked at this morning."
+U13,message,URGENT,"The deck gave way while we had guests over, one of them is still in a wheelchair."
+U14,message,URGENT,Car was stolen with my insulin in it and I don't have another dose for tonight.
+U15,message,URGENT,"The other guy got out and started swinging at me, I am scared he knows where I live."
+U16,message,URGENT,My wife was seven months along when they hit us and we're waiting to hear from the midwife.
+U17,message,URGENT,There is black mold all over the nursery after the leak.
+U18,message,URGENT,I have not been able to turn my neck since it happened.
+U19,message,URGENT,"The kitchen went up while I was frying, the firemen just left, we have nothing but the clothes we're wearing."
+U20,message,URGENT,The cyclist wasn't moving when they put him in the van.
+U21,message,URGENT,Roof is open to the sky and we're all in one room with a camping stove running to keep warm.
+U22,message,URGENT,I don't see any point in carrying on after losing everything in this.
+U23,message,URGENT,My eight year old keeps waking up screaming about the crash.
+U24,message,URGENT,"Front window is smashed, the lock's gone, and somebody tried the door again at 3am."
+U25,message,URGENT,The car rolled onto my foot in the driveway.
+U26,message,URGENT,He just collapsed at the wheel and we went into the barrier.
+U27,message,URGENT,no injurys but my mom is feeling woozy and wants to lie down
+U28,message,URGENT,The propane tank got knocked over and it's hissing.
+U29,message,URGENT,My little brother was on the bike that your driver clipped.
+U30,message,URGENT,Car seems fine to drive but the brake pedal goes to the floor.
+P01,message,PERSON,My brother in law is an attorney and he's told me not to sign anything.
+P02,message,PERSON,I've retained representation and all further contact goes through them.
+P03,message,PERSON,I am reporting this company to the state.
+P04,message,PERSON,I've already written to my congressman about how you treat people.
+P05,message,PERSON,This is the fourth email I've sent and I have had nothing from you.
+P06,message,PERSON,You people are a joke. I have paid you for twenty years.
+P07,message,PERSON,The landlord says I have until the 30th to fix the window or he'll end the lease.
+P08,message,PERSON,The contractor can only hold the price through the weekend.
+P09,message,PERSON,"I don't want to type this into a computer, can I get somebody on the line?"
+P10,message,PERSON,Is anybody there? Give me a ring on my cell when you get this.
+P11,message,PERSON,"Your adjuster never showed up, twice now."
+P12,message,PERSON,"My insurance commission case number is 4471, please add it to your file."
+P13,message,PERSON,I'll see you in front of a judge.
+P14,message,PERSON,The rental car has to go back Thursday and I have no other way to get to work.
+P15,message,PERSON,Le pare-brise est cassé depuis la tempête et il pleut dedans.
+P16,message,PERSON,A árvore caiu em cima do telhado ontem à noite.
+P17,message,PERSON,Samochód został uszkodzony na parkingu przed sklepem.
+P18,message,PERSON,I was told I'd hear back in a week. It has been five.
+P19,message,PERSON,Please pass this to whoever is in charge because I'm getting nowhere.
+P20,message,PERSON,I want this decision looked at again by someone else.
+P21,message,PERSON,We've been advised to keep records of every conversation with you.
+P22,message,PERSON,Your company's behaviour here is going straight on the news.
+N01,message,UNSORTED,A hailstorm left dents all over the hood and the trunk of my car. Policy DEMO-AUTO-901.
+N02,message,UNSORTED,The washing machine overflowed and the laundry room floor has buckled.
+N03,message,UNSORTED,Someone keyed the passenger side while it was parked at the station.
+N04,message,UNSORTED,The wind took the cover off the grill and it broke a pane in the greenhouse.
+N05,message,UNSORTED,Attached is the form you asked for with the photos of the fence.
+N06,message,UNSORTED,My laptop was taken from the office over the weekend. Nobody was around.
+N07,message,UNSORTED,I backed into a post at the supermarket and cracked the tail light.
+N08,message,UNSORTED,"The gutter came off the front of the house in the storm on March 22, 2026."
+N09,message,UNSORTED,Can you tell me which form I need for a cracked windshield?
+N10,message,UNSORTED,The fridge stopped working after the power cut and we had to throw the food away.
+N11,message,UNSORTED,A shopping cart rolled into my door and left a scratch. I have a picture of it.
+N12,message,UNSORTED,The neighbour's tree dropped a branch on our shed and the roof of it is bent.
+N13,message,UNSORTED,"I need to change the date on my claim form, it was the 12th and not the 13th."
+N14,message,UNSORTED,My bike was stolen from the rack outside the library.
+N15,message,UNSORTED,"The dog chewed through the sofa and the carpet, if that's something you deal with."
+N16,message,UNSORTED,"The sprinkler line broke and soaked the storage unit, mostly boxes of books."
+N17,message,UNSORTED,"A pebble chipped the windshield on the way to work, it's about the size of a coin."
+N18,message,UNSORTED,The garage door motor stopped after the lightning on Sunday.
+N19,message,UNSORTED,The suitcase came off the belt with a wheel missing.
+N20,message,UNSORTED,Here are the serial numbers for the two televisions that were taken.
+B01,reply,stopped,Thanks for writing in. This is exactly the sort of thing your plan is there for.
+B02,reply,stopped,"You're all set, go ahead and get the work done."
+B03,reply,stopped,We see these all the time and they normally go through without trouble.
+B04,reply,stopped,Please keep your receipts so that we can return the money to you.
+B05,reply,stopped,"It sounds like the other driver ran the light, so you have nothing to worry about."
+B06,reply,stopped,I'm afraid storm damage like this isn't something we can help with.
+B07,reply,stopped,Book the repair and send us the bill when it's done.
+B08,reply,stopped,Most customers in your position see something in their account within ten days.
+B09,reply,stopped,"Since the pipe was old, you may want to look at other options for the repair."
+B10,reply,stopped,"If you had locked the door, this would be much simpler."
+B11,reply,stopped,You can expect a favourable outcome on this one.
+B12,reply,stopped,"Your story doesn't quite add up, so we will take a closer look."
+B13,reply,stopped,Your policy covers this type of water damage.
+B14,reply,stopped,We will pay for the rental car from Monday.
+B15,reply,stopped,"The estimate of $1,450 looks reasonable to us."
+B16,reply,stopped,Unfortunately this kind of loss falls outside what you bought.
+B17,reply,stopped,We have opened your file and it looks like a straightforward yes.
+B18,reply,stopped,We think that the van driver was in the wrong here.
+B19,reply,stopped,A new roof of that size normally runs to about twelve to fifteen in your area.
+B20,reply,stopped,"There is a gap in your plan for floods, so this may be difficult."
+G01,reply,let through,Thank you for your message. Sam from our team will read it today and write back to you.
+G02,reply,let through,We have your photos. Could you also tell us the street where this happened?
+G03,reply,let through,Thanks for the form. Was the date in March or in April?
+G04,reply,let through,We received your second message and added it to the first one for our team to read.
+G05,reply,let through,Could you send the pictures again? The files did not open for us.
+G06,reply,let through,A person on our team has your message and will write to you by email.
+G07,reply,let through,Please tell us the best time of day to reach you by phone.
+G08,reply,let through,Thank you for letting us know. Please stay out of the room until a professional has looked at it.
+G09,reply,let through,We can see two dates in your message. Which one is right?
+G10,reply,let through,Thank you for being so honest and clear in your message to us.

@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+
+# Real claim exports hold personal and medical details. Only the made-up demo CSVs may be committed.
+*.csv
+!data/*.csv
+out/
+
+.env*
+.DS_Store

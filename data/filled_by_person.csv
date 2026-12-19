@@ -1,0 +1,14 @@
+message_id,policy_number,date_of_loss,place,what_happened,writer_name,writer_email,writer_phone,injuries,photos
+DEMO-MSG-001,DEMO-AUTO-205,2026-03-15,the corner of 5th St and Pine Ave in Denver CO,"On 2026-03-15 at the corner of 5th St and Pine Ave in Denver CO, another car ran a red light and hit my side door.",Elena Martinez,not stated,555-0101,"My 7-year-old son was in the back seat and hit his head, and I have neck pain.",I took 3 photos of the intersection.
+DEMO-MSG-002,DEMO-PROP-309,unclear,"220 Maple Rd, Portland OR",A tree branch fell onto the garage roof during a windstorm and broke three shingles,David Chen,david.chen@example.com,555-0102,writer says none,I attached 2 photos of the roof
+DEMO-MSG-003,DEMO-PROP-402,2026-03-10,418 Oak Ave Austin TX,Drying fans are running for the burst kitchen pipe. Need a response by 2026-03-18 before equipment rental deadline,Morgan Lee,not stated,555-0103,not stated,4 photos of wet drywall sent
+DEMO-MSG-004,DEMO-AUTO-512,2026-03-12,"800 Market St, San Francisco CA",My client's parked sedan was struck by a delivery van.,Rachel Keller,not stated,555-0104,not stated,not stated
+DEMO-MSG-005,unclear,2026-03-16,"Highway 40 near Exit 8, Raleigh NC",A rock from a gravel truck cracked my windshield.,Omar Hassan,not stated,555-0105,not stated,not stated
+DEMO-MSG-006,DEMO-PROP-710,2026-03-17,not stated,A delivery visitor slipped on loose front porch steps and was taken to the ER with a broken wrist,Priya Nair,priya.nair@example.com,555-0106,A delivery visitor slipped on loose front porch steps and was taken to the ER with a broken wrist,not stated
+DEMO-MSG-007,DEMO-PROP-309,2026-03-04,"220 Maple Rd, Portland OR",Rain is now pouring through the garage roof near the electrical panel and sparking,David Chen,not stated,555-0102,not stated,Attached 2 photos of the roof this time
+DEMO-MSG-008,not stated,2026-03-20,"Westside Mall lot, Tacoma WA",Someone scraped my rear bumper while I was parked at the grocery store.,Tomas Silva,not stated,555-0108,writer says none,2 photos of the bumper attached
+DEMO-MSG-009,DEMO-AUTO-733,unclear,outside my flat on 12 Elm Row,a van hit it on Friday outside my flat on 12 Elm Row,Jo Brandt,not stated,555-0109,not stated,Photos to follow.
+DEMO-MSG-010,DEMO-PROP-455,unclear,not stated,A pipe burst while we were away,Lena Ortiz,not stated,not stated,writer says none,not stated
+DEMO-MSG-011,DEMO-AUTO-610,2026-03-13,on Cedar Street,A van rolled into us and the damage is small.,Paul Webb,not stated,not stated,"Mum went grey and had to lie down for the rest of the day, and she still isn't herself.",not stated
+DEMO-MSG-012,DEMO-AUTO-820,unclear,not stated,Ayer otro coche chocó con el mío,not stated,not stated,not stated,mi hija está en casa con mucho dolor de cuello,not stated
+DEMO-MSG-013,DEMO-AUTO-118,2026-03-14,"9 Birch Ln, Newark NJ",A shopping cart rolled into the rear door,Sam Rivera,not stated,555-0113,writer says none,not stated

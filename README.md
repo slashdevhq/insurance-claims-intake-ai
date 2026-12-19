@@ -88,7 +88,7 @@ The demo also has a fuel leak with a child in the car, a lawyer's letter, a date
 
 After the word lists were finished, we wrote two sets of made-up texts. The **plain set** is 30 urgent messages in everyday wording. The **hard set** is 52 messages that a person should see quickly, 20 ordinary ones and 30 reply drafts. Many in the hard set avoid the obvious words on purpose.
 
-We added no words after seeing the results. A review later found mistakes in the logic around the lists, such as how "No" answers were read. We fixed them and ran both sets again. The numbers stayed the same.
+We wrote the hard set first. Then a review found mistakes in the logic around the lists, such as how "No" answers were read. We added the plain set before fixing them, and ran both sets again afterwards. The numbers stayed the same, and we added no words after seeing the results.
 
 ```bash
 python3 intake/measure.py
@@ -125,6 +125,8 @@ So the rules missed **7 of 30 plain urgent messages**, such as "The ceiling fell
 
 The same author wrote the rules and both sets, so your inbox could give better or worse results. An AI reader may do better, but you only know after you test it on your own messages.
 
+**Check your own form first.** A question on every form, such as "Ambulance called: no" or "Fire: no", makes each message URGENT, and then the label tells you nothing.
+
 **What to do with this:** read every message on the day it arrives, whatever its label. Use the labels only to decide what to read first. Change the standard receipt as little as possible.
 
 ---
@@ -135,7 +137,7 @@ The same author wrote the rules and both sets, so your inbox could give better o
 |---|---|---|
 | **No hints about cover, payment, amounts or blame** | The receipt is fixed text that repeats nothing from the message. If someone changes it, a list of words is checked. A match can't be approved. | The list misses most indirect hints. Changed text is labelled "read every word", also after approval. |
 | **No fraud scores** | Only nine facts are allowed through. Anything else a reader adds is refused and not shown. | It can't stop a person from judging. |
-| **Exact words only** | A value that isn't at its place in the message is refused. A phone or policy number that follows a line like "Other driver: Bob" becomes "unclear". | The words can be real and still wrong. In the demo, a tow yard is shown as the place of the accident. |
+| **Exact words only** | A value that isn't at its place in the message is refused. A phone or policy number that follows a line like "Other driver: Bob" becomes "unclear". | The words can be real and still wrong. In the demo, a tow yard is shown as the place of the accident. It knows a few common headings for another person. Others, such as "Van driver: Bob", or an empty line in between, still slip through. It can also mark the writer's own details "unclear" if they come right after a mention of someone else. |
 | **Never guess a date** | `03/04/2026`, "yesterday", "around March 10" and a date without a year are all "unclear", and the receipt asks for the full date. | In the demo, it takes a family came home for the day a pipe burst. |
 | **"No injuries" isn't "not stated"** | "Nobody was hurt" is recorded with those words. Silence becomes a question to the customer. "Nobody was hurt in our car" stays urgent. | It can't tell whether the statement is true. |
 | **Duplicates are suggestions** | You see what matches and what differs. A different date or place on the same policy reads "may be a SEPARATE loss". If only the policy number can be compared, it says so. Nothing is joined. | Places are compared as text, so "4 Elm Rd" and "4 Elm Road" look different. |

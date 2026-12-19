@@ -83,15 +83,19 @@ _SPELLING = {"injured": "injury", "injury": "injury", "injuries": "injury", "ble
 _REAL_WORDS = {"layer", "layers", "injure", "complain"}
 
 # "No one was hurt" isn't an injury, but "no one was hurt at first", "no injuries so far" and "he says no one was hurt" might be.
-NO_INJURY = re.compile(r"\b(?:no[ -]?one|nobody|none of us|neither of us) (?:was|were|is|got) (?:hurt|injured)\b|\bno injur(?:y|ies)\b", re.I)
+NO_INJURY = re.compile(r"\b(?:no[ -]?one|nobody) (?:was|were|is|got) (?:hurt|injured)\b|\bno injur(?:y|ies)\b", re.I)
 _NOT_ME = re.compile(r"\b(?:not|\w{2,8}n't) (?:hurt|injured)\b", re.I)
 _TURNS = re.compile(r"^\W*(?:bad|too|that|as far|so far|yet|at (?:first|least|the time|that)|then|except|apart|other|besides|until|initially|serious|to my|i think|\?)", re.I)
+# "Nobody was hurt in our car" says nothing about the other car, so it stays urgent.
+_PARTLY_AFTER = re.compile(r"^ (?:(?:in|on|from|at|with) (?:our|my|us|me)\b|in the (?:car|van|truck|house|front|back)\b|of (?:us|ours)\b)", re.I)
+_PARTLY_BEFORE = re.compile(r"\b(?:in|on|from|at) (?:our|my)\b", re.I)
 _DOUBT = re.compile(r"\b(?:not|\w{2,8}n't|if|whether|sa(?:y|ys|id)|told|claim(?:s|ed)|think|hope|false|untrue)\b", re.I)
 _NO_CHILD = re.compile(r"\b(?:my |our |the )?(?:kids|children|sons?|daughters?) (?:were|was) ?(?:n't|not) (?:in the (?:car|house|van|truck)|there|home|with (?:me|us))\b"
                        r"|\bno (?:kids|children) (?:were |was )?(?:in the (?:car|house|van|truck)|involved|there|home)\b", re.I)
-# "Injuries: none", "Lawyer involved? No" and an empty "Injuries:" aren't reports of an injury or a lawyer.
-_FORM_NO = re.compile(r"(?:^|(?<=[|\n]))[ \t]*(?:[^|\n:?]{1,40}[:?][ \t]*(?:no|none|n/a|0)|[^\W\d_]+(?:[ /][^\W\d_]+){0,2}:)[ \t]*\.?[ \t]*(?=[|\n]|$)", re.I)
-_SAFE = re.compile(r"safe|liv|habit", re.I)
+# Only these form labels can be answered "no" or left empty without counting. "Is the fire out? No" must count.
+_FORM_NO = re.compile(
+    r"(?:^|(?<=[|\n]))[ \t]*(?:(?:any )?injur(?:y|ies)|(?:(?:is|was|were) )?any(?:one|body) (?:hurt|injured)|(?:any )?(?:lawyer|attorney)(?: involved)?"
+    r"|(?:any )?(?:children|kids|minors)(?: (?:involved|in (?:the )?(?:car|vehicle|home)))?)[ \t]*[:?][ \t]*(?:no|none|n/a|0|no ?one|nobody|no injur(?:y|ies))?[ \t]*\.?[ \t]*(?=[|\r\n]|$)", re.I)
 
 _FOREIGN = set("el los las una está están mi hija hijo coche casa por para con pero que fue hola gracias accidente herido herida le les une est dans avec mais ma mon "
                "je nous voiture maison bonjour blessé blessée der die das ist und nicht ein eine ich wir mein meine auto mit haus hallo verletzt het een niet mijn met "
@@ -126,7 +130,8 @@ def sentence_at(text: str, pos: int) -> tuple[int, int]:
 
 def quoted_from(text: str) -> list[tuple[int, int]]:
     """Parts copied from an earlier email."""
-    if m := re.search(r"^[ \t]*(?:On .{5,120} wrote:|-{2,} ?(?:original|forwarded) message.*|from: .+)$", text, re.I | re.M):
+    if m := re.search(r"^[ \t]*(?:On [^\n]{3,200}\n?[^\n]{0,120}\bwrote:|Le [^\n]{3,200}\n?[^\n]{0,120}\ba écrit ?:"
+                      r"|-{2,} ?(?:original|forwarded) message.*|-{2,} ?message (?:d'origine|transféré).*|(?:from|de) ?: .+)[ \t\r]*$", text, re.I | re.M):
         return [(m.start(), len(text))] + [x.span() for x in re.finditer(r"^>.*$", text[:m.start()], re.M)]
     return [m.span() for m in re.finditer(r"^>.*$", text, re.M)]
 
@@ -153,7 +158,8 @@ def no_injury_spans(text: str) -> list[tuple[int, int]]:
     out = []
     for m in NO_INJURY.finditer(text):
         before = text[max(sentence_at(text, m.start())[0], m.start() - 200):m.start()]
-        if not _TURNS.match(text[m.end():]) and not _DOUBT.search(before):
+        partly = _PARTLY_AFTER.match(text[m.end():]) or _PARTLY_BEFORE.search(before)
+        if not partly and not _TURNS.match(text[m.end():]) and not _DOUBT.search(before):
             out.append(m.span())
     return out
 
@@ -170,7 +176,7 @@ def find_flags(original: str) -> list[Flag]:
     """The first match of each kind, with the sentence it's in. `original` is never shortened first."""
     text, old = plain(original), quoted_from(original)
     said_no = no_injury_spans(text) + [m.span() for m in _NOT_ME.finditer(text) if not _TURNS.match(text[m.end():])]
-    form_no = [m.span() for t in (text, blank_out(text, said_no)) for m in _FORM_NO.finditer(t) if not _SAFE.search(m.group(0))]
+    form_no = [m.span() for t in (text, blank_out(text, said_no)) for m in _FORM_NO.finditer(t)]
     base = blank_out(text, form_no)
     adult = [m.span() for m in re.finditer(r"\b(?:1[89]|[2-9]\d)[- ]years?[- ]old (?:grand)?(?:son|daughter|child)\b", base, re.I)]
     masked = {"injury": blank_out(base, said_no), "child": blank_out(base, [m.span() for m in _NO_CHILD.finditer(base)] + adult)}

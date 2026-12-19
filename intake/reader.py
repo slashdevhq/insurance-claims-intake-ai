@@ -4,6 +4,7 @@ A reader takes (text, received_at) and returns {field: (value, start, end)}, whe
 exact source. Leave a field out, or return None, when the message doesn't state it.
 """
 from datetime import date
+from functools import lru_cache
 import re
 
 from flags import blank_out, find_flags, instruction_spans, no_injury_spans, plain, quoted_from, sentence_at
@@ -25,6 +26,10 @@ _DATES = (
 _LOSS = re.compile(r"\b(?:hit|struck|crash\w*|collid\w*|collision|burst|leak\w*|fell|crack\w*|scrap\w*|slipped|burn\w*|flood\w*|broken?|stolen?|damag\w*|happened|occurred|rear-ended|backed into|blew|tore|smashed|accident)\b", re.I)
 _OTHER_EVENT = re.compile(r"\b(?:bought|purchased|renew\w*|inspect\w*|report\w*|appointment|install\w*|repair\w*|replaced|born|expir\w*|deadline|respon\w*|reply|received|called|quote|sale|sold)\b", re.I)
 _SOMEONE_ELSE = re.compile(r"\b(?:other|their|his|her|old|previous|former|expired|neighbou?r'?s?|witness|tow|shop'?s?|garage|contractor'?s?|agent'?s?|adjuster'?s?|lawyer'?s?|attorney'?s?|landlord'?s?|tenant'?s?|driver'?s?|(?:that|who|which) hit|hit (?:me|us|my|our))\b", re.I)
+_ABOUT_OTHER = re.compile(r"\b(?:(?:other|second|third|at-fault) (?:driver|party|vehicle|car|person|side|motorist|owner|insured)|witness(?:es)?|(?:he|she|they) (?:gave|sent|told) (?:me|us)|gave (?:me|us) (?:his|her|their)"
+                          r"|(?:his|her|their) (?:details|info\w*|insurance|contact|number|phone|policy|name))\b", re.I)
+_MY_DETAILS = re.compile(r"\b(?:my|our) (?:own )?(?:details|info\w*|contact|name|policy|phone|number|mobile|cell|e-?mail)\b|(?:^|(?<=[|\n]))[ \t]*(?:policyholder|insured)\b", re.I)
+_ONLY_TITLE = re.compile(r"(?:'s)?\W*(?:details|info\w*)?\W*", re.I)  # after a title, the details may follow an empty line
 _UNSURE_BEFORE = re.compile(r"\b(?:around|about|maybe|before|after|since|between|until|by|or|roughly|approximately|think|probably|possibly|not|either)\W+(?:(?:it was|on|the|was) ){0,2}$", re.I)
 _UNSURE_AFTER = re.compile(r"^\W*(?:or|maybe|and(?= \d))\b|^ ?\?", re.I)
 _EMAIL = r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+"
@@ -94,10 +99,31 @@ def _labelled(field: str, text: str) -> list[tuple[int, int]]:
     return spans
 
 
+@lru_cache(maxsize=32)
+def other_person_spans(text: str) -> list[tuple[int, int]]:
+    """Parts after a line about another person, such as "Other driver: Bob", up to an empty line or "my details"."""
+    spans, start = [], None
+    for m in sorted([*_ABOUT_OTHER.finditer(text), *_MY_DETAILS.finditer(text), *re.finditer(r"\n(?:[ \t\r]*\n)+", text)], key=lambda m: m.start()):
+        if m.re is _ABOUT_OTHER:
+            subject = text[:text.find("\n") + 1]
+            if start is None and (m.start() >= len(subject) or re.search(r"details|info|contact|insurance", subject, re.I)):
+                start = m.end()
+        elif start is not None and (m.re is _MY_DETAILS or not _ONLY_TITLE.fullmatch(text[start:m.start()])):
+            spans.append((start, m.start()))
+            start = None
+    return spans + ([(start, len(text))] if start is not None else [])
+
+
+def after_other_person(field: str, text: str, start: int) -> bool:
+    return field in ("policy_number", "writer_name", "writer_email", "writer_phone", "place") and any(a <= start < b for a, b in other_person_spans(text))
+
+
 def doubt(field: str, text: str, start: int, end: int) -> bool:
     """Do the words around it suggest that it belongs to someone else, another event, or is a guess?"""
     a, b = sentence_at(text, start)
     before, after = text[a:start], text[end:b]
+    if after_other_person(field, text, start):
+        return True
     if field == "date_of_loss":
         labelled = re.search(_LABELS[field] + r"\s*:", before, re.I)
         return bool(_UNSURE_BEFORE.search(before) or _UNSURE_AFTER.search(after) or (not labelled and _OTHER_EVENT.search(text[a:b])))
@@ -148,6 +174,10 @@ def candidates(original: str) -> dict[str, list[tuple[str, int, int]]]:
             for a, b in spans:
                 if not doubt(field, text, a, b):
                     add(field, squash(original[a:b]), a, b)
+            if not found[field]:  # only another person's details? Then ask, instead of leaving it out
+                for a, b in spans:
+                    if after_other_person(field, text, a):
+                        add(field, UNCLEAR, a, b)
     return found
 
 

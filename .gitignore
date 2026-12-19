@@ -1,9 +1,13 @@
 __pycache__/
 *.pyc
 
-# Real claim exports hold personal and medical details. Only the made-up demo CSVs may be committed.
+# Real claims hold personal and medical details. Only these made-up files may be committed, by name.
 *.csv
-!data/*.csv
+!/data/messages.csv
+!/data/existing_claims.csv
+!/data/filled_by_person.csv
+!/data/new_texts.csv
+!/data/plain_texts.csv
 out/
 
 .env*

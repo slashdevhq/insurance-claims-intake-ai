@@ -3,7 +3,8 @@
     python3 intake/run.py
     python3 intake/run.py --messages messages.csv --existing open_claims.csv
 
-Exit code: 0 every message was read, 1 something couldn't be checked (it's named), 2 nothing ran.
+Exit code: 0 the reader handled every message, 1 it failed on at least one (named in the report), 2 nothing ran.
+Messages the urgent check can't be trusted on are named in the report too, but don't change the code.
 """
 import argparse
 from collections import Counter
@@ -17,7 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from flags import MAX_CHARS, UNSORTED, PERSON, QUEUE, URGENT, find_flags, instruction_spans, no_injury_spans, plain, queue_for, quoted_from, why_unreadable
 from io_csv import DataError, load_csv
-from reader import _EMAIL, _PHONE, _PROSE, FIELDS, NOT_STATED, READERS, SAYS_NONE, UNCLEAR, candidates, check_detail, find_dates, squash
+from reader import _EMAIL, _PHONE, _PROSE, FIELDS, NOT_STATED, READERS, SAYS_NONE, UNCLEAR, _labelled, after_other_person, candidates, check_detail, find_dates, squash, usable
 from reply import SUBJECT, Draft, standard_body
 
 DATA = Path(__file__).resolve().parent.parent / "data"
@@ -26,7 +27,7 @@ EXISTING_COLUMNS = ("claim_id", "policy_number", "date_of_loss", "place", "conta
 ASK = ("policy_number", "date_of_loss", "place", "what_happened", "injuries")
 ORDER = [URGENT, PERSON, UNSORTED]
 UNSORTED_NOTE = "no urgent words recognized. The rules miss many, so a person still reads every message"
-MEASURED = "In our own test with new made-up messages, 43 of the 52 that needed a person ended up here (intake/measure.py)"
+MEASURED = "In our own test with new made-up messages, 43 of 52 in a deliberately hard set and 7 of 30 in a plain set needed a person sooner but ended up here (intake/measure.py)"
 _FRAUD = re.compile(r"fraud|suspici|suspect|scam|staged|fake|dishonest|credib|trust|risk|red.?flag|\bsiu\b|score|rating", re.I)
 _FOR_OTHERS = re.compile(r"\b(?:my client|our client|on behalf of|our customer|your insured|your policyholder|attorney for|dispatch|our (?:crew|technicians?|team|shop))\b", re.I)
 
@@ -82,6 +83,9 @@ def things_to_check(msg: dict, text: str, details: dict, flags: list) -> list[st
     loose += [m.group(1) for m in re.finditer(_PROSE["policy_number"], text) if free(*m.span(1))]
     if loose:
         notes.append("also in the message, not used because it isn't clear what or whose it is: " + ", ".join(dict.fromkeys(loose)))
+    other = [squash(text[a:b]) for f in ("writer_name", "writer_phone", "writer_email", "policy_number", "place") for a, b in _labelled(f, usable(text)) if after_other_person(f, usable(text), a)]
+    if other:
+        notes.append("comes after a line about another person, so it may not be the writer's: " + ", ".join(dict.fromkeys(other)))
     if any(f.kind == "injury" and not f.quoted for f in flags) and no_injury_spans(plain(text)):
         notes.append("the message says nobody was hurt and also mentions an injury")
     if re.search(r"\b(?:another|second|separate|two|both) (?:\w+ )?(?:claims?|loss(?:es)?|accidents?|incidents?)\b", text, re.I):
@@ -125,6 +129,8 @@ def related(mine: dict, others: list[dict]) -> list[str]:
             out.append(f"{o['id']} may be a SEPARATE loss on the same policy. {why}")
         elif match["date_of_loss"] is not False and match["place"] is not False and len(same) >= 2:
             out.append(f"{o['id']} may be about the same loss. A person decides. {why}")
+        elif match["policy_number"]:
+            out.append(f"{o['id']} has the same policy number, but there isn't enough to compare. A person decides. {why}")
         else:
             continue
         if match["contact_email"] is False:

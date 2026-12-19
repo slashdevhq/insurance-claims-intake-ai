@@ -1,4 +1,4 @@
-"""How much do the word rules miss? Runs them on messages and replies written after the rules were finished.
+"""How much do the word rules miss? Runs them on messages and replies written after the word lists were finished.
 
     python3 intake/measure.py
 
@@ -35,7 +35,7 @@ def format_measure(messages: dict, replies: dict) -> str:
     n = lambda group, *got: sum(len(group.get(g, [])) for g in got)
     urgent, person, normal = (messages.get(q, {}) for q in (URGENT, PERSON, UNSORTED))
     bad, fine = replies.get("stopped", {}), replies.get("let through", {})
-    lines = ["Made-up texts, written after the word rules were finished. No AI ran. Many avoid the obvious words on purpose.", "This isn't a forecast for your inbox.", "",
+    lines = ["HARD SET: many texts avoid the obvious words on purpose. Made up. No AI ran.", "This isn't a forecast for your inbox.", "",
              f"Urgent messages: {n(urgent, URGENT, PERSON, UNSORTED)}", f"  put first: {n(urgent, URGENT)}", f"  sent to a person, but not first: {n(urgent, PERSON)}", f"  LEFT UNSORTED: {n(urgent, UNSORTED)}",
              f"Messages for a person (lawyer, regulator, complaint, deadline, asks for a person, not English): {n(person, URGENT, PERSON, UNSORTED)}",
              f"  sent to a person: {n(person, URGENT, PERSON)}", f"  LEFT UNSORTED: {n(person, UNSORTED)}",
@@ -48,14 +48,22 @@ def format_measure(messages: dict, replies: dict) -> str:
     return "\n".join(lines)
 
 
+def format_plain(urgent: dict) -> str:
+    n = {q: len(urgent.get(q, [])) for q in (URGENT, PERSON, UNSORTED)}
+    return "\n".join(["PLAIN SET: everyday wording. Made up. No AI ran. This isn't a forecast for your inbox.", f"Plain urgent messages: {sum(n.values())}", f"  put first: {n[URGENT]}",
+                      f"  sent to a person, but not first: {n[PERSON]}", f"  LEFT UNSORTED: {n[UNSORTED]}", "Not put first:"] + [f"  {t}" for t in urgent.get(UNSORTED, []) + urgent.get(PERSON, []) or ["none in this set"]])
+
+
 def main(argv=None) -> int:
     safe_output()
     try:
-        groups = measure(load_csv(DATA / "new_texts.csv", ("id", "kind", "should_be", "text"), unique="id"))
+        columns = ("id", "kind", "should_be", "text")
+        groups = measure(load_csv(DATA / "new_texts.csv", columns, unique="id"))
+        plain, _ = measure(load_csv(DATA / "plain_texts.csv", columns, unique="id"))
     except DataError as err:
         print(f"Nothing was measured. {err}", file=sys.stderr)
         return 2
-    print(format_measure(*groups))
+    print(format_plain(plain.get(URGENT, {})) + "\n\n" + format_measure(*groups))
     return 0
 
 

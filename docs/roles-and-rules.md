@@ -17,7 +17,7 @@ The table is our advice on how to divide the work. It isn't a statement of law.
 | **Read incoming emails and forms** | Pulls out stated facts (policy number, date, place, summary, contacts, injuries, photos mentioned) with exact source quotes | Reviews the extracted summary next to the full original message |
 | **Flag missing or conflicting details** | Lists blank fields, conflicting dates or policy numbers, missing attachments and unclear dates like `03/04` | Decides which follow-up questions to ask the customer |
 | **Route urgent and sensitive messages** | Moves messages up when it recognizes an injury, danger, a child, a lawyer, a regulator, a complaint, a deadline or a request for a person. Never moves one down | Reads **every** message, because many urgent ones aren't recognized |
-| **Spot possible duplicates** | Suggests an earlier claim or message that shares a policy number, date, or location | Checks both records and decides whether to link or keep them separate |
+| **Spot possible duplicates** | Suggests a claim or message with the same policy number, or one where at least two of policy number, date, place and email match and the date and place don't differ. Says what differs and what can't be compared | Checks both records and decides whether to link or keep them separate |
 | **Write an acknowledgement draft** | Prepares a plain receipt draft that asks for missing or unclear facts | Reads, edits if needed, approves, and sends the reply |
 | **Decide coverage or exclusions** | **Never.** Must not state or hint that a loss is covered, denied, excluded, or eligible | Reviews the policy and the facts, then makes and records the decision |
 | **Estimate payouts or value a loss** | **Never.** Must not quote dollar values, repair estimates, deductibles, or likely payouts | Looks at the evidence and the policy, and sets the value |
@@ -29,7 +29,7 @@ The table is our advice on how to divide the work. It isn't a statement of law.
 
 A reply doesn't have to say "claim denied" to cause trouble. "That's usually wear and tear", "it sounds like the other driver caused this" and "you're all set" all read like an answer. A customer may act on them, for example by paying for a repair. Treat a hint like a decision, and keep it out of first replies.
 
-A word list won't do this for you. In our test, 15 of 20 risky replies got past ours. Fixed text and a person who reads every word are the real protection.
+A word list won't do this for you. In our deliberately hard test, 15 of 20 risky replies got past ours. Fixed text and a person who reads every word are the real protection.
 
 ---
 

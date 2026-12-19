@@ -86,8 +86,7 @@ class Draft:
     def status(self) -> str:
         if problems := self.problems():
             return "STOPPED, can't be approved. " + "; ".join(problems)
-        if self.is_approved():
-            return f"approved by {self.approval[0]}, not sent. A person sends it."
+        state = f"approved by {self.approval[0]}, not sent. A person sends it" if self.is_approved() else "not approved, not sent"
         if is_standard(self.body) and self.subject == SUBJECT:
-            return "standard text, not approved, not sent"
-        return "CHANGED TEXT, not approved, not sent. No listed word was found, but the list misses some: read every word"
+            return f"standard text, {state}"
+        return f"CHANGED TEXT, {state}. No listed word was found, but the list misses some: read every word"

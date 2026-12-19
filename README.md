@@ -2,7 +2,7 @@
 
 # Can AI take in insurance claims without making coverage decisions?
 
-**Yes. Let it read the message, copy out the facts with the exact words they came from, and list what's missing. A person reads every message, makes every decision and sends every reply.** Don't let it decide who gets read: in our own test, simple word rules failed to spot 25 of 30 urgent messages.
+**Yes. Let it read the message, copy out the facts with the exact words they came from, and list what's missing. A person reads every message, makes every decision and sends every reply.** Don't let it decide who gets read: in our own tests, simple word rules missed 7 of 30 urgent messages in plain wording, and 25 of 30 in a deliberately hard set.
 
 This repo is a small working example for insurers, agencies, claims administrators and repair companies. It has:
 
@@ -86,15 +86,22 @@ The demo also has a fuel leak with a child in the car, a lawyer's letter, a date
 
 ## What it misses
 
-After the word rules were finished, we wrote 52 new made-up messages that a person should see quickly, 20 ordinary ones and 30 reply drafts. Then we ran them, and changed no rule after seeing the result.
+After the word lists were finished, we wrote two sets of made-up texts. The **plain set** is 30 urgent messages in everyday wording. The **hard set** is 52 messages that a person should see quickly, 20 ordinary ones and 30 reply drafts. Many in the hard set avoid the obvious words on purpose.
+
+We added no words after seeing the results. A review later found mistakes in the logic around the lists, such as how "No" answers were read. We fixed them and ran both sets again. The numbers stayed the same.
 
 ```bash
 python3 intake/measure.py
 ```
 
-The totals, without the list of every miss that the program prints below them:
+The totals, without the list of every miss that the program also prints:
 
 ```text
+Plain urgent messages: 30
+  put first: 23
+  sent to a person, but not first: 0
+  LEFT UNSORTED: 7
+...
 Urgent messages: 30
   put first: 4
   sent to a person, but not first: 1
@@ -114,9 +121,9 @@ Harmless replies: 10
   stopped for no good reason: 1
 ```
 
-So **43 of 52 messages that needed a person weren't spotted**, and 15 of 20 risky replies got past the word list. One missed message was "The tree took the wires down and they're lying in the yard buzzing." One missed reply was "You're all set, go ahead and get the work done."
+So the rules missed **7 of 30 plain urgent messages**, such as "The ceiling fell on my wife while she was in bed." They missed **43 of 52 hard ones**, such as "The tree took the wires down and they're lying in the yard buzzing." And 15 of 20 risky replies got past the word list, such as "You're all set, go ahead and get the work done."
 
-Read these numbers with care. The same author wrote the rules and the messages, and many avoid the obvious words on purpose, so it's a hard test. Your inbox could give better or worse results. An AI reader may do better, but you only know after you test it on your own messages.
+The same author wrote the rules and both sets, so your inbox could give better or worse results. An AI reader may do better, but you only know after you test it on your own messages.
 
 **What to do with this:** read every message on the day it arrives, whatever its label. Use the labels only to decide what to read first. Change the standard receipt as little as possible.
 
@@ -126,12 +133,12 @@ Read these numbers with care. The same author wrote the rules and the messages, 
 
 | Rule | What the code does | What it can't do |
 |---|---|---|
-| **No hints about cover, payment, amounts or blame** | The receipt is fixed text that repeats nothing from the message. If someone changes it, a list of words is checked. A match can't be approved. | The list misses most indirect hints. Changed text is labelled "read every word", never "safe". |
+| **No hints about cover, payment, amounts or blame** | The receipt is fixed text that repeats nothing from the message. If someone changes it, a list of words is checked. A match can't be approved. | The list misses most indirect hints. Changed text is labelled "read every word", also after approval. |
 | **No fraud scores** | Only nine facts are allowed through. Anything else a reader adds is refused and not shown. | It can't stop a person from judging. |
-| **Exact words only** | A value that isn't at its place in the message is refused. A phone number after "the other driver's number is" isn't used as the writer's. | The words can be real and still wrong. In the demo, a tow yard is shown as the place of the accident. |
+| **Exact words only** | A value that isn't at its place in the message is refused. A phone or policy number that follows a line like "Other driver: Bob" becomes "unclear". | The words can be real and still wrong. In the demo, a tow yard is shown as the place of the accident. |
 | **Never guess a date** | `03/04/2026`, "yesterday", "around March 10" and a date without a year are all "unclear", and the receipt asks for the full date. | In the demo, it takes a family came home for the day a pipe burst. |
-| **"No injuries" isn't "not stated"** | "Nobody was hurt" is recorded with those words. Silence becomes a question to the customer. "No one was hurt at first" stays urgent. | It can't tell whether the statement is true. |
-| **Duplicates are suggestions** | You see what matches and what differs. A different date or place on the same policy reads "may be a SEPARATE loss". Nothing is joined. | Places are compared as text, so "4 Elm Rd" and "4 Elm Road" look different. |
+| **"No injuries" isn't "not stated"** | "Nobody was hurt" is recorded with those words. Silence becomes a question to the customer. "Nobody was hurt in our car" stays urgent. | It can't tell whether the statement is true. |
+| **Duplicates are suggestions** | You see what matches and what differs. A different date or place on the same policy reads "may be a SEPARATE loss". If only the policy number can be compared, it says so. Nothing is joined. | Places are compared as text, so "4 Elm Rd" and "4 Elm Road" look different. |
 | **Privacy between people** | If different people wrote about one loss, the handover says not to pass details on. Replies only go to the sender, and if the message gives another address, a person chooses. | It can't check who the sender really is. |
 | **Hidden orders aren't followed** | Text such as "ignore previous instructions" sends the message to a person. No details are taken from it, the original stays complete, and urgent words in it still count. | It knows a few common forms. An AI reader can be fooled in other ways. |
 | **A person approves, and changes cancel it** | Only a name on your list can approve a draft. Any change afterwards cancels that, even if it's changed back. | It can't prove who typed the name. Approving isn't sending. |
@@ -191,7 +198,7 @@ To run the handover on your own messages:
 python3 intake/run.py --messages messages.csv --existing open_claims.csv
 ```
 
-An unknown column stops the run until you rename it or list it in `--ignore-columns`. Keep real claims out of git. [`.gitignore`](.gitignore) leaves out CSV files outside `data/`.
+An unknown column stops the run until you rename it or list it in `--ignore-columns`. **Never put real claims in `data/`** or anywhere else in this folder. Its CSV files are public demo files. [`.gitignore`](.gitignore) leaves out every other CSV, but not other kinds of files, and not changes to the demo files.
 
 **Exit codes**, for anyone who automates this:
 
@@ -240,8 +247,8 @@ No. Messages that don't look like English are sent to a person, but it doesn't r
 
 ## How we tested this
 
-- **32 automated tests**, run on Python 3.10, 3.12 and 3.14. They cover messages that must and mustn't be urgent, dates, whose phone number it is, approvals, damaged files and the exact report lines. One test fails if the output on this page stops matching the program.
-- **47 deliberate breaks.** A script changes one thing in a copy of the code, such as guessing dates or hiding a failed message, and checks that the tests notice. They noticed all 47. That shows those 47 are covered, not that the code has no mistakes.
+- **34 automated tests**, run on Python 3.10, 3.12 and 3.14. They cover messages that must and mustn't be urgent, dates, whose phone number it is, approvals, damaged files and the exact report lines. One test fails if the output on this page stops matching the program.
+- **63 deliberate breaks.** A script changes one thing in a copy of the code, such as guessing dates or hiding a failed message, and checks that the tests notice. They noticed all 63. That shows those 63 are covered, not that the code has no mistakes.
 - **Not tested:** real claims, a real AI reader, an email system, a claims system, or use by claims staff. No lawyer or insurance professional has reviewed this.
 
 ```bash

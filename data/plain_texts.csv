@@ -1,0 +1,31 @@
+id,kind,should_be,text
+E01,message,URGENT,I was in a car accident this morning and my back is killing me.
+E02,message,URGENT,My husband broke his leg when the ladder slipped off the gutter.
+E03,message,URGENT,There was a fire in our kitchen last night and we can't go back in.
+E04,message,URGENT,The basement is flooding right now and the water is close to the fuse box.
+E05,message,URGENT,My daughter was in the car and she has a cut on her forehead.
+E06,message,URGENT,I'm at the hospital with my mother after the crash on Main Street.
+E07,message,URGENT,A customer slipped on the wet floor in our shop and hit her head.
+E08,message,URGENT,The storm took half the roof off and we have nowhere to sleep tonight.
+E09,message,URGENT,I think there is a gas leak after the digger hit the pipe.
+E10,message,URGENT,Our dog bit the neighbor's little boy on the hand.
+E11,message,URGENT,The other driver was taken away in an ambulance.
+E12,message,URGENT,A branch came through the window and cut my arm badly.
+E13,message,URGENT,A power line is lying across our driveway.
+E14,message,URGENT,The front wheel came off while I was driving and I hit a barrier. My neck is very sore.
+E15,message,URGENT,My elderly father fell down the stairs because the railing gave way.
+E16,message,URGENT,The ceiling fell on my wife while she was in bed.
+E17,message,URGENT,We have had no electricity for three days and my son needs his breathing machine.
+E18,message,URGENT,I ran into a man on a bicycle and he is badly hurt.
+E19,message,URGENT,The house is full of smoke and the fire department is here.
+E20,message,URGENT,My passenger is pregnant and we are on our way to get her checked.
+E21,message,URGENT,Someone broke into the house while the kids were asleep.
+E22,message,URGENT,I got burned when the water heater burst.
+E23,message,URGENT,The balcony looks like it is about to fall onto the sidewalk.
+E24,message,URGENT,My car was hit by a truck and I can't move my shoulder.
+E25,message,URGENT,A worker fell from our scaffold yesterday and is in intensive care.
+E26,message,URGENT,The carbon monoxide alarm keeps going off since the chimney was damaged.
+E27,message,URGENT,We were hit from behind and my kids are shaken up.
+E28,message,URGENT,The tree is leaning on the house and it could come down any minute.
+E29,message,URGENT,My brother died in the accident on Saturday and I don't know what to do.
+E30,message,URGENT,Raw sewage is coming up into the bathroom and we have a baby.
